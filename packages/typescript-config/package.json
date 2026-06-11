@@ -1,0 +1,11 @@
+{
+  "name": "@gadgethub/typescript-config",
+  "version": "0.0.0",
+  "private": true,
+  "files": ["*.json"],
+  "exports": {
+    "./base.json": "./base.json",
+    "./nextjs.json": "./nextjs.json",
+    "./nestjs.json": "./nestjs.json"
+  }
+}

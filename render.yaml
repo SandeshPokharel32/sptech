@@ -1,0 +1,38 @@
+# Render Blueprint — deploys the GadgetHub API on the free plan.
+# Dashboard → New → Blueprint → point at this repo.
+# DB lives on Neon (free, persistent); web lives on Vercel. See DEPLOYMENT.md.
+
+services:
+  - type: web
+    name: gadgethub-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    dockerCommand: sh -c "pnpm --filter api exec prisma migrate deploy && node apps/api/dist/main.js"
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL # Neon connection string (use the direct, non-pooled URL)
+        sync: false
+      - key: APP_URL # your Vercel URL, e.g. https://gadgethub.vercel.app
+        sync: false
+      - key: API_URL # this service's public URL, e.g. https://gadgethub-api.onrender.com
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JWT_ACCESS_TTL
+        value: 15m
+      - key: JWT_REFRESH_TTL
+        value: 7d
+      - key: ESEWA_PRODUCT_CODE
+        value: EPAYTEST
+      - key: ESEWA_SECRET_KEY # UAT: 8gBm/:&EnhH.1/q(
+        sync: false
+      - key: ESEWA_FORM_URL
+        value: https://rc-epay.esewa.com.np/api/epay/main/v2/form
+      - key: ESEWA_STATUS_URL
+        value: https://uat.esewa.com.np/api/epay/transaction/status/

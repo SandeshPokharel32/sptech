@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode (next-themes sets .dark on <html>). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* GadgetHub design tokens — light "soft tile" catalog style:
+   gray-blue canvas, white sheet, borderless cards on soft tiles,
+   blue accent + pink badges. */
+@theme {
+  --color-canvas: #e9edf6;
+  --color-background: #ffffff;
+  --color-foreground: #0b0d12;
+  --color-muted: #8a92a6;
+  --color-tile: #f3f5fa;
+  --color-border: #e9edf4;
+  --color-accent: #2563eb;
+  --color-accent-foreground: #ffffff;
+  --color-pink: #f23f87;
+
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Bricolage Grotesque', var(--font-sans);
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius-xl: 0.75rem;
+}
+
+/* Dark token overrides — utilities reference var(--color-*) at runtime. */
+.dark {
+  --color-canvas: #060709;
+  --color-background: #101116;
+  --color-foreground: #f6f7fa;
+  --color-muted: #8b93a7;
+  --color-tile: #191b22;
+  --color-border: #242732;
+  --color-accent: #3b82f6;
+  --color-accent-foreground: #ffffff;
+  --color-pink: #f23f87;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-foreground font-sans antialiased;
+  }
+}
+
+/* Scrolling perks ticker (homepage) */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle dot grid backdrop for the hero */
+.bg-dotgrid {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 14%, transparent) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+
+/* Dual-thumb price range slider (filter sidebar) */
+.range-slider {
+  position: relative;
+  height: 1.25rem;
+}
+.range-slider input[type='range'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  pointer-events: none;
+  margin: 0;
+}
+.range-slider input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
+  height: 18px;
+  width: 18px;
+  border-radius: 9999px;
+  background: var(--color-background);
+  border: 2.5px solid var(--color-accent);
+  cursor: grab;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+}
+.range-slider input[type='range']::-moz-range-thumb {
+  pointer-events: auto;
+  height: 18px;
+  width: 18px;
+  border-radius: 9999px;
+  background: var(--color-background);
+  border: 2.5px solid var(--color-accent);
+  cursor: grab;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+}

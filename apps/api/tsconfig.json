@@ -1,0 +1,8 @@
+{
+  "extends": "@gadgethub/typescript-config/nestjs.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "baseUrl": "./"
+  },
+  "include": ["src/**/*"]
+}
